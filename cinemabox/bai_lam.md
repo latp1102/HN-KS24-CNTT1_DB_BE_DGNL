@@ -28,12 +28,13 @@ ghế còn lại bằng 0; test cũng kiểm tra bất biến "ghế ban đầu 
 
 ### Cách bạn hoàn tác khi thanh toán lỗi
 
-Toàn bộ thao tác đặt vé nằm trong một `@Transactional`. Sau khi đã kiểm tra đủ ghế, service gọi
-`PaymentGateway.charge(...)`; nếu cổng ném `PaymentFailedException` thì exception lan ra ngoài và
-transaction rollback: phần trừ ghế (nếu đã thực hiện) bị huỷ và không có vé CONFIRMED nào được ghi, nên
-`available_seats` giữ nguyên. `GlobalExceptionHandler` bắt `PaymentFailedException` và trả 402
-PAYMENT_FAILED. Đã kiểm chứng bằng `BookingApiTest.thanhToanBiTuChoiThiHoanTacDuLieu` (đặt 5 vé giá
-250.000 = 1.250.000 đồng vượt hạn mức 1.000.000): nhận 402, số ghế và số vé CONFIRMED không đổi.
+Toàn bộ thao tác đặt vé nằm trong một `@Transactional` đang giữ khoá dòng suất chiếu. Service kiểm tra
+đủ ghế, gọi `PaymentGateway.charge(...)`; chỉ khi charge thành công mới trừ `available_seats` và lưu vé
+CONFIRMED. Nếu cổng ném `PaymentFailedException`, exception lan ra ngoài và transaction rollback nên
+không có thay đổi nào được ghi (không trừ ghế, không có vé CONFIRMED), `available_seats` giữ nguyên.
+`GlobalExceptionHandler` bắt `PaymentFailedException` và trả 402 PAYMENT_FAILED. Đã kiểm chứng bằng
+`BookingApiTest.thanhToanBiTuChoiThiHoanTacDuLieu` (đặt 5 vé giá 250.000 = 1.250.000 đồng vượt hạn mức
+1.000.000): nhận 402, số ghế và số vé CONFIRMED không đổi.
 
 ### Test bạn đã viết (tên lớp, tên test, mỗi test kiểm tra điều gì)
 
