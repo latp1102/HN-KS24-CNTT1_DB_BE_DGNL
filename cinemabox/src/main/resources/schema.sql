@@ -1,55 +1,55 @@
--- Lược đồ CSDL CinemaBox (H2 chế độ MySQL). Chạy lại mỗi lần ứng dụng khởi động.
--- Tầng Junior được thêm ràng buộc hoặc cột có giá trị mặc định; không đổi tên, không xoá bảng và cột có sẵn.
-DROP TABLE IF EXISTS bookings CASCADE;
-DROP TABLE IF EXISTS showtimes CASCADE;
-DROP TABLE IF EXISTS customers CASCADE;
-DROP TABLE IF EXISTS rooms CASCADE;
-DROP TABLE IF EXISTS movies CASCADE;
 
-CREATE TABLE movies (
-    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
-    title        VARCHAR(150) NOT NULL,
-    genre        VARCHAR(20)  NOT NULL,
-    duration_min INT          NOT NULL,
-    age_rating   VARCHAR(5)   NOT NULL,
-    release_date DATE         NOT NULL
+drop table if exists bookings cascade;
+drop table if exists showtimes cascade;
+drop table if exists customers cascade;
+drop table if exists rooms cascade;
+drop table if exists movies cascade;
+
+create table movies (
+    id bigint auto_increment primary key,
+    title varchar(150) not null,
+    genre varchar(20) not null,
+    duration_min int not null,
+    age_rating varchar(5) not null,
+    release_date date not null
 );
 
-CREATE TABLE rooms (
-    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name        VARCHAR(50) NOT NULL UNIQUE,
-    total_seats INT         NOT NULL
+create table rooms (
+    id bigint auto_increment primary key,
+    name varchar(50) not null unique,
+    total_seats int not null
 );
 
-CREATE TABLE showtimes (
-    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
-    movie_id        BIGINT    NOT NULL,
-    room_id         BIGINT    NOT NULL,
-    start_time      TIMESTAMP NOT NULL,
-    price           BIGINT    NOT NULL,
-    available_seats INT       NOT NULL,
-    CONSTRAINT fk_showtimes_movie FOREIGN KEY (movie_id) REFERENCES movies (id),
-    CONSTRAINT fk_showtimes_room  FOREIGN KEY (room_id)  REFERENCES rooms (id)
+create table showtimes (
+    id bigint auto_increment primary key,
+    movie_id bigint not null,
+    room_id bigint not null,
+    start_time timestamp not null,
+    price bigint not null,
+    available_seats int not null,
+    constraint ck_showtimes_available_seats check (available_seats >= 0),
+    constraint fk_showtimes_movie foreign key (movie_id) references movies (id),
+    constraint fk_showtimes_room  foreign key (room_id)  references rooms (id)
 );
 
-CREATE TABLE customers (
-    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
-    full_name    VARCHAR(100) NOT NULL,
-    email        VARCHAR(150) NOT NULL UNIQUE,
-    phone        VARCHAR(15),
-    member_level VARCHAR(10)  NOT NULL DEFAULT 'STANDARD',
-    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+create table customers (
+    id bigint auto_increment primary key,
+    full_name varchar(100) not null,
+    email varchar(150) not null unique,
+    phone varchar(15),
+    member_level varchar(10) not null default 'STANDARD',
+    created_at timestamp not null default current_timestamp
 );
 
-CREATE TABLE bookings (
-    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
-    customer_id  BIGINT      NOT NULL,
-    showtime_id  BIGINT      NOT NULL,
-    quantity     INT         NOT NULL,
-    total_amount BIGINT      NOT NULL,
-    status       VARCHAR(10) NOT NULL,
-    payment_ref  VARCHAR(50),
-    created_at   TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_bookings_customer FOREIGN KEY (customer_id) REFERENCES customers (id),
-    CONSTRAINT fk_bookings_showtime FOREIGN KEY (showtime_id) REFERENCES showtimes (id)
+create table bookings (
+    id bigint auto_increment primary key,
+    customer_id bigint not null,
+    showtime_id bigint not null,
+    quantity int not null,
+    total_amount bigint not null,
+    status varchar(10) not null,
+    payment_ref varchar(50),
+    created_at timestamp not null default current_timestamp,
+    constraint fk_bookings_customer foreign key (customer_id) references customers (id),
+    constraint fk_bookings_showtime foreign key (showtime_id) references showtimes (id)
 );

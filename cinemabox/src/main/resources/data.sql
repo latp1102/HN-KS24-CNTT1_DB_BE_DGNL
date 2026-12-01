@@ -1,7 +1,5 @@
--- Dữ liệu mẫu CinemaBox. Khi chấm, bộ chấm dùng bộ dữ liệu khác cùng cấu trúc.
--- id tự tăng theo thứ tự chèn, bắt đầu từ 1.
 
-INSERT INTO movies (title, genre, duration_min, age_rating, release_date) VALUES
+insert into movies (title, genre, duration_min, age_rating, release_date) VALUES
   ('Biệt Đội Sấm Sét', 'ACTION', 125, 'T13', '2026-11-14'),
   ('Hành Tinh Cát Đỏ', 'ACTION', 140, 'T16', '2026-10-03'),
   ('Nụ Cười Mùa Thu', 'DRAMA', 105, 'T13', '2026-09-20'),
@@ -13,13 +11,13 @@ INSERT INTO movies (title, genre, duration_min, age_rating, release_date) VALUES
   ('Vũ Điệu Rồng Con', 'ANIMATION', 88, 'P', '2026-12-11'),
   ('Cuộc Đua Cuối Cùng', 'ACTION', 118, 'T13', '2026-12-01');
 
-INSERT INTO rooms (name, total_seats) VALUES
+insert into rooms (name, total_seats) VALUES
   ('Phòng 1', 120),
   ('Phòng 2', 90),
   ('Phòng 3', 60),
   ('Phòng IMAX', 150);
 
-INSERT INTO showtimes (movie_id, room_id, start_time, price, available_seats) VALUES
+insert into showtimes (movie_id, room_id, start_time, price, available_seats) VALUES
   (1, 4, '2026-12-04 19:00:00', 120000, 35),
   (2, 1, '2026-12-04 20:30:00', 100000, 60),
   (3, 3, '2026-12-05 09:30:00', 75000, 42),
@@ -35,7 +33,7 @@ INSERT INTO showtimes (movie_id, room_id, start_time, price, available_seats) VA
   (8, 1, '2026-12-05 16:30:00', 85000, 19),
   (2, 4, '2026-12-06 20:00:00', 250000, 40);
 
-INSERT INTO customers (full_name, email, phone, member_level, created_at) VALUES
+insert into customers (full_name, email, phone, member_level, created_at) VALUES
   ('Nguyễn Văn An', 'an.nguyen@example.com', '0901234567', 'GOLD', '2026-06-01 09:00:00'),
   ('Trần Thị Bình', 'binh.tran@example.com', '0912345678', 'STANDARD', '2026-06-15 10:30:00'),
   ('Lê Hoàng Cường', 'cuong.le@example.com', '0923456789', 'GOLD', '2026-07-02 08:15:00'),
@@ -45,7 +43,7 @@ INSERT INTO customers (full_name, email, phone, member_level, created_at) VALUES
   ('Đặng Quốc Huy', 'huy.dang@example.com', '0956789012', 'STANDARD', '2026-09-12 19:05:00'),
   ('Bùi Thanh Lan', 'lan.bui@example.com', '0967890123', 'STANDARD', '2026-10-01 07:50:00');
 
-INSERT INTO bookings (customer_id, showtime_id, quantity, total_amount, status, payment_ref, created_at) VALUES
+insert into bookings (customer_id, showtime_id, quantity, total_amount, status, payment_ref, created_at) VALUES
   (1, 1, 2, 216000, 'CONFIRMED', 'PAY-SEED-1', '2026-11-20 10:00:00'),
   (1, 3, 1, 67500, 'CONFIRMED', 'PAY-SEED-2', '2026-11-21 11:00:00'),
   (1, 2, 2, 180000, 'CANCELLED', NULL, '2026-11-21 12:00:00'),
